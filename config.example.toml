@@ -1,0 +1,21 @@
+# Copy to config.toml. Restart Relay after changes. Keys belong in .env.
+[model]
+base = "http://127.0.0.1:11434/v1"
+name = "qwen3:4b"
+# For a cloud endpoint replace both values above and uncomment this setting.
+# key_env = "RELAY_MODEL_KEY"
+
+# Each integration is a fixed endpoint you trust. GET sends query parameters.
+# POST sends JSON. All external tool requests require approval.
+# [api.lookup]
+# url = "https://example.org/api/v1/lookup"
+# method = "GET"
+# description = "Look up a customer by reference"
+# fields = ["reference"]
+# key_env = "LOOKUP_TOKEN"
+
+# Fixed commands never accept model-generated arguments. Trust the program
+# and its inputs before enabling. It runs as your OS user.
+# [command.version]
+# argv = ["git", "--version"]
+# description = "Show the installed Git version"

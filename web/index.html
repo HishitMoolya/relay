@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay • Personal assistant</title>
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><span class="mark"></span>Relay</div>
+  <button id="new" data-action="new"><i data-i="plus"></i>New chat</button>
+  <nav></nav>
+  <div class="recent">Recent chats</div><div id="chats"></div>
+  <button class="foot" data-page="Setup"><i data-i="settings"></i>Settings &amp; setup</button>
+</aside>
+<button id="shade" data-action="menu" aria-label="Close menu"></button>
+<main>
+<header><button class="icon menu" aria-label="Toggle sidebar" data-action="menu"><i data-i="menu"></i></button>
+<strong id="page">Chat</strong><span class="spacer"></span>
+<button id="model" data-page="Setup">Connecting…</button>
+<button id="trash" hidden class="icon" data-action="delete" aria-label="Delete chat"><i data-i="trash"></i></button>
+</header>
+<section id="view"></section>
+<form id="compose">
+<textarea aria-label="Message Relay" rows="2" maxlength="16000" placeholder="Ask Relay anything…" required></textarea>
+<div><button type="button" data-action="tools" class="light"><i data-i="tools"></i>Tools</button><span class="spacer"></span>
+<button type="submit" class="send" title="Send message" aria-label="Send message"><i data-i="up"></i></button></div>
+</form>
+<div id="suggest"></div>
+</main>
+<dialog><div id="popup"></div><button class="icon close" aria-label="Close" data-action="close"><i data-i="x"></i></button></dialog>
+<div role="alert" id="toast" hidden></div>
+</body></html>

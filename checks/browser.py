@@ -1,0 +1,49 @@
+"""Optional Playwright smoke test. Uses an isolated copy of Relay with no personal data."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import shutil
+import subprocess
+import sys
+from playwright.sync_api import sync_playwright
+
+
+def smoke():
+    root = Path(__file__).resolve().parents[1]
+    with TemporaryDirectory() as temp, sync_playwright() as p:
+        for name in ["relay","web"]:
+            shutil.copytree(root/name,Path(temp)/name)
+        shutil.copy(root/"run.py",temp)
+        with subprocess.Popen([sys.executable,"run.py","--port","0","--no-browser"],
+                              cwd=temp,stdout=subprocess.PIPE,text=True) as process:
+            try:
+                url = process.stdout.readline().split()[4]
+                browser = p.chromium.launch()
+                page = browser.new_page(viewport={"width":1360,"height":840})
+                errors = []
+                page.on("pageerror",lambda err:errors.append(str(err)))
+                page.set_default_timeout(10000)
+                page.goto(url)
+                page.wait_for_selector("canvas")
+                page.fill("textarea","/task Prepare demo")
+                page.keyboard.press("Enter")
+                page.get_by_text("Approve once").click()
+                page.wait_for_selector(".result")
+                page.locator("nav button").nth(1).click()
+                page.locator("[type=checkbox]").check()
+                page.locator(".done").wait_for()
+                page.click("#new")
+                page.locator("canvas").wait_for()
+                page.set_viewport_size({"width":390,"height":844})
+                page.click("[data-action=tools]")
+                page.click("[data-tool=tasks]")
+                page.keyboard.press("Enter")
+                page.locator(".result").wait_for()
+                assert "Prepare demo" in page.locator(".result").inner_text()
+                assert not errors, errors
+                browser.close()
+            finally:
+                process.terminate()
+
+
+if __name__=="__main__":
+    smoke()
