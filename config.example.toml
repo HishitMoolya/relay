@@ -19,3 +19,11 @@ name = "qwen3:4b"
 # [command.version]
 # argv = ["git", "--version"]
 # description = "Show the installed Git version"
+
+# Optional. Select FreeLLMAPI in the dashboard when starting a new chat.
+[freellmapi]
+base = "http://127.0.0.1:3001/v1"
+key_env = "FREELLMAPI_KEY"
+timeout = 90
+# Allow one retry on the separate local [model] after a transient gateway failure.
+fallback_local = false

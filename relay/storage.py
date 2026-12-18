@@ -18,6 +18,7 @@ class Store:
         self.conn.executescript("""
         PRAGMA journal_mode=WAL;
         CREATE TABLE IF NOT EXISTS chats(id TEXT PRIMARY KEY,title TEXT,updated REAL);
+        CREATE TABLE IF NOT EXISTS routes(chat TEXT PRIMARY KEY,model TEXT,tools INTEGER);
         CREATE TABLE IF NOT EXISTS messages(chat TEXT,role TEXT,content TEXT,created REAL);
         CREATE INDEX IF NOT EXISTS messages_chat ON messages(chat);
         CREATE TABLE IF NOT EXISTS items(id INTEGER PRIMARY KEY AUTOINCREMENT,kind TEXT,text TEXT,done INTEGER DEFAULT 0);
@@ -30,9 +31,15 @@ class Store:
         with self.lock:
             return [dict(row) for row in self.conn.execute(query,args)]
 
-    def chat(self, title):
+    def route(self, chat):
+        rows = self.sql("SELECT model AS id,tools FROM routes WHERE chat=?",chat)
+        return rows[0] if rows else None
+
+    def chat(self, title, route=None):
         key = uid()
         self.sql("INSERT INTO chats VALUES(?,?,?)",key,title[:65],time.time())
+        if route:
+            self.sql("INSERT INTO routes VALUES(?,?,?)",key,route["id"],int(route["tools"]))
         return key
 
     def log(self, chat, role, content):

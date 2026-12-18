@@ -21,6 +21,58 @@ const e=escapeHTML, stamp = t=>new Date(t*1000).toLocaleString()
 const pages=['Chat','Tasks','Schedules','Memory','Integrations','Activity']
 const compose=$('#compose'), input=$('textarea'), view=$('#view'), dialog=$('dialog')
 let chat='',page='Chat',data,last='',serial=0,timer,writing=false
+// A chat's routing choice is fixed when its first message is stored.
+let selected = null
+function routeLabel(d){
+ const r = chat ? d.route : selected
+ return r ? 'FreeLLMAPI · '+r.id+(r.tools?'':' · Chat only') : d.model+' · '+(d.local?'Local':'Remote')
+}
+function showModels(){
+ const d=data,g=d.gateway
+ $('#popup').innerHTML='<h2>Choose a model</h2>'+
+  (chat?'<p>Choosing a model starts a new chat. This conversation stays on its current route.</p>':'')+
+  '<button class="tool" data-action="default-model"><b>'+e(d.model)+'</b><small>'+e(d.host)+' · '+(d.local?'Local default':'Configured remote default')+'</small></button>'+
+  '<div id="gateway"><h3>FreeLLMAPI</h3><p>'+e(g.host)+' · '+(g.configured?'Key configured':'Setup required')+'</p>'+
+  (g.configured?'<label>Routing strategy or model<select id="routes"></select></label>'+
+   '<div class="row"><button class="light" data-action="load-models">Load ready models</button><span id="gateway-status" role="status"></span></div>'+
+   '<small>Dashboard chain follows your provider order. Other strategies rank all enabled models. Chat-only models cannot request tools.</small>'+
+   (g.fallback?'<small>Temporary failures can switch this run to your local model.</small>':'')+
+   '<label class="consent"><input type="checkbox" id="allow-gateway">I agree to send this new chat, saved memories and tool results through FreeLLMAPI to its providers.</label>'+
+   '<button class="primary" data-action="use-model" disabled>Use for new chat</button>':
+   '<p>Start FreeLLMAPI and connect a provider in its dashboard. Run the setup helper from the Relay folder, then restart Relay.</p><pre>python connect_freellmapi.py</pre>')+'</div>'
+ if(g.configured){
+  for(const [id,label] of Object.entries(g.modes))$('#routes').add(new Option(label+' · '+id,id))
+  $('#allow-gateway').onchange=ev=>{ $('[data-action=use-model]').disabled=!ev.target.checked }
+ }
+ dialog.showModal()
+}
+async function loadModels(button){
+ const routes=$('#routes'),status=$('#gateway-status')
+ button.disabled=true
+ status.textContent='Checking…'
+ try{
+  const {models}=await api('models',{refresh:true})
+  for(const opt of [...routes.options])if(opt.dataset.loaded)opt.remove()
+  for(const m of models){
+   const opt=new Option(m.id+(m.profile?' · Profile':m.tools?' · Tools':' · Chat only'),m.id)
+   opt.dataset.loaded='yes'
+   opt.dataset.tools=String(m.tools)
+   routes.add(opt)
+  }
+  status.textContent=models.length?models.length+' available':'No ready models. Check provider keys and quotas.'
+ }catch(err){status.textContent=err.message}
+ finally{button.disabled=false}
+}
+function chooseModel(gateway){
+ if(gateway&&!$('#allow-gateway').checked)return
+ const opt=gateway?$('#routes').selectedOptions[0]:null
+ dialog.close()
+ if(chat||page!=='Chat')navigate('Chat')
+ selected=opt?{id:opt.value,tools:opt.dataset.tools!=='false'}:null
+ $('#model span').textContent=routeLabel(data)
+ input.focus()
+}
+
 function toast(s){
  clearTimeout(timer)
  $('#toast').textContent=s
@@ -53,6 +105,7 @@ function art(){
 }
 function navigate(p,id=''){
  page=p
+ if(!id){selected=null;if($('#model span')&&data)$('#model span').textContent=data.model}
  if(p==='Chat'){chat=id;input.value='';input.style.height=''}
  document.body.classList.remove('open')
  last=''
@@ -75,7 +128,7 @@ function render(){
  $('nav').innerHTML=pages.map(p=>'<button data-page="'+p+'" class="'+(page===p?'selected':'')+'">'+icon(p)+p+'</button>').join('')
  $('#chats').innerHTML=d.chats.map(c=>'<button data-chat="'+c.id+'" class="'+(c.id===chat?'selected':'')+'">'+(c.review?'◉ ':d.busy.includes(c.id)?'… ':'')+e(c.title)+'</button>').join('')||'<small>No conversations yet</small>'
  $('#page').textContent=page
- $('#model').innerHTML=icon('pc')+e(d.model)+' · '+(d.local?'Local':'Remote')+icon('down')
+ $('#model').innerHTML=icon('pc')+'<span>'+e(routeLabel(d))+'</span>'+icon('down')
  $('#trash').hidden=page!=='Chat'||!chat
  $('main').className=home?'home':''
  compose.hidden=page!=='Chat'
@@ -89,7 +142,7 @@ function render(){
  }else if(page==='Chat'){
   const p=d.pending
   view.innerHTML=d.history.map(m=>'<div class="msg '+m.role+'">'+e(m.content)+'</div>').join('')+
-   (busy?'<small>Working…</small>':p?'<div class="card review"><h3>'+e(p.label)+'</h3><small>Tool · '+e(p.name)+'</small><pre>'+e(JSON.stringify(p.args,null,2))+'</pre><p>Results are saved in this chat and may be sent to '+e(d.host)+'.</p><button class="primary" data-review="'+p.id+'">Approve once</button> <button data-deny="'+p.id+'">Decline</button></div>':'')
+   (busy?'<small>Working…</small>':p?'<div class="card review"><h3>'+e(p.label)+'</h3><small>Tool · '+e(p.name)+'</small><pre>'+e(JSON.stringify(p.args,null,2))+'</pre><p>Results are saved in this chat and may be sent to '+(d.route?'external providers through FreeLLMAPI':e(d.host))+'.</p><button class="primary" data-review="'+p.id+'">Approve once</button> <button data-deny="'+p.id+'">Decline</button></div>':'')
   view.scrollTop=view.scrollHeight
  }else renderPage(d)
 }
@@ -106,6 +159,7 @@ function renderPage(d){
  }else if(page==='Activity'){
   html+=d.audit.map(r=>'<div class="card row"><span>'+e(r.tool)+'<br><small>'+stamp(r.created)+'</small></span>'+e(r.status)+(d.chats.some(c=>c.id===r.chat)?'<button data-chat="'+r.chat+'">View chat</button>':'')+'</div>').join('')||'<p>Tool calls and your decisions will appear here.</p>'
  }else if(page==='Setup'){
+  html+='<div class="card"><h3>FreeLLMAPI</h3><p>'+e(d.gateway.host)+' · '+(d.gateway.configured?'Key configured':'Setup required')+'</p><button class="primary" data-action="models">Choose a model</button></div>'
   html+='<div class="card"><h3>Model configuration</h3><p>'+e(d.model)+' at '+e(d.host)+' · '+(d.local?'Local endpoint':'Remote endpoint receives chat, memory and tool results')+'</p><p>Install Ollama and run the following command for the default model.</p><pre>ollama pull qwen3:4b</pre>To change models, copy config.example.toml to config.toml and set the model name and API base. Restart Relay after editing.</div><div class="card"><h3>Local data</h3>Keep text files in workspace/. Chat history, schedules and memories live in data/. Use /help for commands that work without AI.</div>'
  }else{
   html+='<p>Copy .env.example to .env, add credentials locally and restart Relay. Configured tools may still need account permissions.</p>'+
@@ -124,7 +178,7 @@ async function mutate(route,args){
  serial++
  try{
   const r=await api(route,args)
-  if(r.chat){chat=r.chat;page='Chat';input.value='';input.style.height=''}
+  if(r.chat){chat=r.chat;selected=null;page='Chat';input.value='';input.style.height=''}
   if(route==='delete')chat=''
   last=''
  }catch(err){toast(err.message)}
@@ -137,6 +191,10 @@ document.addEventListener('click',ev=>{
  if(x.page)navigate(x.page,chat)
  if(x.chat)navigate('Chat',x.chat)
  if(x.action==='new')navigate('Chat')
+ if(x.action==='models')showModels()
+ if(x.action==='load-models')loadModels(b)
+ if(x.action==='default-model')chooseModel(false)
+ if(x.action==='use-model')chooseModel(true)
  if(x.action==='menu')document.body.classList.toggle('open')
  if(x.action==='tools')tools()
  if(x.action==='close')dialog.close()
@@ -160,7 +218,7 @@ document.addEventListener('change',ev=>{
 document.addEventListener('submit',ev=>{
  ev.preventDefault()
  const form=ev.target, values=Object.fromEntries(new FormData(form))
- if(form===compose&&input.value.trim())mutate('chat',{text:input.value})
+ if(form===compose&&input.value.trim())mutate('chat',{text:input.value,model:chat?'':selected?.id||''})
  if(form.id==='add')mutate('add',{kind:page==='Tasks'?'task':'memory',...values})
  if(form.id==='schedule')mutate('schedule',{...values,when:new Date(values.when).toISOString()})
 })

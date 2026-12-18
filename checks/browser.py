@@ -2,6 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import shutil
+import os
 import subprocess
 import sys
 from playwright.sync_api import sync_playwright
@@ -14,7 +15,7 @@ def smoke():
             shutil.copytree(root/name,Path(temp)/name)
         shutil.copy(root/"run.py",temp)
         with subprocess.Popen([sys.executable,"run.py","--port","0","--no-browser"],
-                              cwd=temp,stdout=subprocess.PIPE,text=True) as process:
+                              cwd=temp,env=dict(os.environ,FREELLMAPI_KEY="fixture"),stdout=subprocess.PIPE,text=True) as process:
             try:
                 url = process.stdout.readline().split()[4]
                 browser = p.chromium.launch()
@@ -24,8 +25,16 @@ def smoke():
                 page.set_default_timeout(10000)
                 page.goto(url)
                 page.wait_for_selector("canvas")
+                page.click("#model")
+                page.select_option("#routes","auto:fast")
+                assert page.locator("[data-action=use-model]").is_disabled()
+                page.check("#allow-gateway")
+                page.click("[data-action=use-model]")
+                assert "auto:fast" in page.locator("#model").inner_text()
                 page.fill("textarea","/task Prepare demo")
                 page.keyboard.press("Enter")
+                page.get_by_text("Approve once").wait_for()
+                assert "FreeLLMAPI" in page.locator(".review").inner_text()
                 page.get_by_text("Approve once").click()
                 page.wait_for_selector(".result")
                 page.locator("nav button").nth(1).click()
@@ -33,6 +42,7 @@ def smoke():
                 page.locator(".done").wait_for()
                 page.click("#new")
                 page.locator("canvas").wait_for()
+                assert "FreeLLMAPI" not in page.locator("#model").inner_text()
                 page.set_viewport_size({"width":390,"height":844})
                 page.click("[data-action=tools]")
                 page.click("[data-tool=tasks]")

@@ -86,3 +86,15 @@ header{padding:10px 13px;min-height:60px;gap:8px}
 canvas{width:184px;height:128px}
 .row{flex-wrap:wrap}
 }
+.msg.routing{font-size:13px;color:#476962;margin:12px 0 0}
+#model{max-width:min(55%,520px)}
+#model span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#gateway{padding:16px 0 0;border-top:1px solid var(--line);margin-top:12px}
+#gateway h3{margin:0 0 5px}
+#gateway small{display:block;margin:8px 0 12px}
+#gateway select{margin:5px 0 12px}
+#gateway .row{flex-wrap:wrap}
+#gateway .row button{font-size:14px}
+#gateway .consent{display:flex;gap:8px;align-items:start;font-weight:400;margin:6px 0 18px}
+#gateway .consent input{margin:3px 0 0}
+#gateway-status{white-space:pre-line}

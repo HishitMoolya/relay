@@ -39,6 +39,16 @@ class Config:
         self.model = model.get("name", "qwen3:4b")
         self.local = urlsplit(self.base).hostname in ("127.0.0.1", "localhost", "::1")
         self.key = self.secret(model.get("key_env", ""))
+        gateway = cfg.get("freellmapi", {})
+        self.gateway_base = endpoint(gateway.get("base", "http://127.0.0.1:3001/v1"), True)
+        self.gateway_key_env = gateway.get("key_env", "FREELLMAPI_KEY")
+        self.gateway_key = self.secret(self.gateway_key_env)
+        self.gateway_timeout = gateway.get("timeout", 90)
+        if type(self.gateway_timeout) is not int or not 5 <= self.gateway_timeout <= 300:
+            raise ValueError("FreeLLMAPI timeout must be 5–300 seconds")
+        self.gateway_fallback = gateway.get("fallback_local", False) is True
+        if self.gateway_fallback and (not self.local or self.base == self.gateway_base):
+            raise ValueError("FreeLLMAPI fallback requires a separate local model endpoint")
         self.apis = cfg.get("api", {})
         self.commands = cfg.get("command", {})
         for name in [*self.apis, *self.commands]:

@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 from .config import Config, ROOT
 from .agent import Agent
+from .gateway import MODES
 
 
 def state(agent, chat):
@@ -12,7 +13,10 @@ def state(agent, chat):
     with agent.lock:
         chats = db.sql("""SELECT chats.*, EXISTS(SELECT 1 FROM pending WHERE chat=chats.id) AS review
                           FROM chats ORDER BY updated DESC""")
-        return dict(chat=chat, chats=chats, history=db.history(chat), pending=db.pending(chat),
+        route = db.route(chat)
+        gateway = dict(configured=bool(agent.c.gateway_key), modes=MODES,
+                       host=urlsplit(agent.c.gateway_base).hostname, fallback=agent.c.gateway_fallback)
+        return dict(route=route,gateway=gateway,chat=chat, chats=chats, history=db.history(chat), pending=db.pending(chat),
                     busy=list(agent.busy), tasks=db.items("task"), memory=db.items("memory"),
                     jobs=db.sql("SELECT * FROM jobs WHERE active=1 ORDER BY due"),
                     audit=db.sql("SELECT * FROM audit ORDER BY rowid DESC LIMIT 100"),
@@ -25,11 +29,13 @@ def handle(a, route, body):
     chat = body.get("chat","")
     if route=="state":
         return state(a,chat)
+    if route=="models":
+        return {"models":a.gateway.discover(body.get("refresh") is True)}
     if route=="chat":
         text = body["text"].strip()
         if not 1<=len(text)<=16000:
             raise ValueError("Enter a message up to 16,000 characters")
-        return {"chat":a.start(chat,text)}
+        return {"chat":a.start(chat,text,model=body.get("model",""))}
     if route=="review" and type(body["allow"]) is bool:
         return {"chat":a.start(chat,decision=body)}
     if route=="remove":
@@ -42,7 +48,7 @@ def handle(a, route, body):
         with a.lock:
             if chat in a.busy:
                 raise ValueError("Wait for the run to finish")
-            for table in ("pending","messages"):
+            for table in ("pending","messages","routes"):
                 a.db.sql("DELETE FROM "+table+" WHERE chat=?",chat)
             a.db.sql("DELETE FROM chats WHERE id=?",chat)
     elif route=="add" and body["kind"] in ("task","memory"):

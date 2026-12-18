@@ -33,6 +33,28 @@ Send the following messages one at a time. Approve the first request and check t
 
 The **Tools** picker lists every available command and fills in argument templates. Slash commands call tools directly. With a model running, try “Read brief.md, suggest three next steps, then add the most urgent one to my tasks.” Review the proposed filename and task before approving.
 
+## FreeLLMAPI for multi-provider chat
+
+[FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) runs separately. Use it for personal experimentation within your providers' terms and quotas. Relay needs one gateway key. No provider credentials are included.
+
+1. Follow the [FreeLLMAPI install guide](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/install/01-install.md) for desktop or Docker. Open its **Keys** page, connect at least one permitted provider and copy the **unified API key**. Use multiple providers if you want provider failover.
+2. In the updated Relay folder run `py -3 connect_freellmapi.py` on Windows or `python3 connect_freellmapi.py` on macOS/Linux. The helper checks the catalog and saves the key in the ignored .env file. Enter it only at the hidden prompt. Alternatively set FREELLMAPI_KEY as an environment variable. The default API address is http://127.0.0.1:3001/v1. To change it, copy the [freellmapi] section from config.example.toml into config.toml and edit the base before running setup.
+3. Restart Relay. Click the model name at the top, select a strategy or **Load ready models**, review the data-sharing notice and choose **Use for new chat**. You can use this option without running Ollama. The New chat button returns to your original default.
+4. Send a short prompt such as “Give me one idea for a weekend project.” Look for a receipt showing the serving model, elapsed seconds and token count when reported. To test tool calls, choose a tool-capable route and ask “Add a task to review the README.” Check and approve the request. Slash commands bypass AI.
+
+| Route | Use |
+| --- | --- |
+| Dashboard chain (auto) | Follow your chosen provider fallback order. |
+| Balanced / Fast / Higher intelligence / Reliable / Budget | Ask the gateway to rank enabled models. These strategies can go outside your dashboard chain. Budget currently uses the balanced ranking. |
+| Named profile | Use a profile created in FreeLLMAPI. |
+| Ready model | Request an individual model. Models without advertised tool support run in chat-only mode. |
+
+**Data boundary.** Even on localhost, FreeLLMAPI can send messages, saved memories, tool definitions and results to third-party providers. Disable providers you do not trust in FreeLLMAPI. Existing conversations keep their route. A selected gateway strategy may use different providers across rounds. Scheduled runs use the default [model] endpoint. The gateway is never an automatic fallback for local chats.
+
+**Performance.** Relay requests ready models on demand, caches the list for 60 seconds and omits tool schemas in chat-only mode. It records routing details outside the prompt. The gateway manages upstream failover. Optionally set `fallback_local = true` to retry a transient gateway failure against your separate local [model] for the rest of that run. Relay does not repeat previously executed tools or retry access denials. The gateway may have processed an interrupted inference request. Compare response receipts for your own workload before deciding which mode is faster.
+
+**Troubleshooting.** If no models appear, check provider keys, quotas and enabled models. The helper tests discovery only. A ready entry is not a guarantee of working inference. On a 401 or 403, check the unified key and restart Relay. The [API reference](https://github.com/tashfeenahmed/freellmapi/blob/main/docs/en/api/01-rest-api.md) covers routing and model availability.
+
 ## Choose a model
 
 The default endpoint is [Ollama's OpenAI-compatible API](https://docs.ollama.com/api/openai-compatibility). To change it, copy `config.example.toml` to `config.toml` and edit the model section. Restart Relay after every configuration change. Use a Chat Completions provider that accepts function tools and tool results.
@@ -97,7 +119,11 @@ flowchart TD
     HTTP --> Runner[Chat worker]
     Scheduler[Schedule worker] --> Runner
     Runner -->|Natural language| AI[Ollama or compatible model]
-    AI -->|Tool requests| Registry[Tool validation]
+    Runner -->|Explicit new chat selection| Gateway[FreeLLMAPI]
+    Gateway --> Providers[Configured providers]
+    Providers --> Gateway
+    Gateway -->|Tool requests| Registry[Tool validation]
+    AI -->|Tool requests| Registry
     Runner -->|Slash command| Registry
     Registry -->|Local list operations| Tools[Tools]
     Registry -->|Sensitive reads, changes and network calls| Review[One-time approval]
