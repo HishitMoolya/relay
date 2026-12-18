@@ -3,6 +3,7 @@ import json
 import re
 import subprocess
 import os
+import ntpath
 from datetime import datetime, timedelta
 from email.message import EmailMessage
 from email.policy import SMTP
@@ -90,7 +91,9 @@ class Tools:
         if not re.fullmatch(r"[\w-][\w .-]{0,110}\.(txt|md|json|csv|log)", filename, re.I):
             raise ValueError("Use a top-level .txt, .md, .json, .csv or .log filename")
         p = self.c.workspace / filename
-        if PureWindowsPath(filename).is_reserved() or p.is_symlink() or (p.exists() and
+        reserved = (ntpath.isreserved(filename) if hasattr(ntpath, "isreserved")
+                    else PureWindowsPath(filename).is_reserved())
+        if reserved or p.is_symlink() or (p.exists() and
                 (not p.is_file() or p.stat().st_nlink != 1)):
             raise ValueError("Only ordinary workspace files are supported")
         return p

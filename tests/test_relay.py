@@ -17,8 +17,13 @@ from relay.server import Handler, state
 
 class RelayTests(unittest.TestCase):
     def setUp(self):
-        env = patch.dict(os.environ, {}, clear=True)
+        # Preserve OS networking and TLS variables (notably SystemRoot on Windows).
+        keys = ("GITHUB_TOKEN", "BRAVE_API_KEY", "GOOGLE_ACCESS_TOKEN", "GOOGLE_CLIENT_ID",
+                "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
+        env = patch.dict(os.environ, {})
         env.start()
+        for key in (*keys,"TEST_KEY"):
+            os.environ.pop(key,None)
         self.addCleanup(env.stop)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -97,7 +102,7 @@ class RelayTests(unittest.TestCase):
         self.assertIsNone(self.db.claim(due+1))
 
     def test_no_secrets(self):
-        self.c.env["GITHUB_TOKEN"]="test-credential"
+        os.environ["GITHUB_TOKEN"]="test-credential"
         self.assertNotIn("test-credential",json.dumps(state(self.a,"")))
         self.assertNotIn("email",self.a.tools.specs)
         with self.assertRaises(ValueError):
@@ -169,7 +174,7 @@ key_env="TEST_KEY"
         port = self.serve(Provider)
         self.c.base = f"http://127.0.0.1:{port}/v1"
         chat = self.run_text("Check tasks and add demo")
-        self.assertEqual(len(seen),1)
+        self.assertEqual(len(seen),1,self.idle(chat))
         self.review(chat)
         self.assertEqual(self.idle(chat),"Added demo")
         self.assertEqual([m["tool_call_id"] for m in seen[1]["messages"][-2:]],["call1","call2"])
@@ -183,7 +188,7 @@ key_env="TEST_KEY"
             self.assertEqual(len(self.db.items("task")),1)
 
     def test_integrations(self):
-        self.c.env.update(GOOGLE_ACCESS_TOKEN="fake",TELEGRAM_BOT_TOKEN="fake",TELEGRAM_CHAT_ID="123",
+        os.environ.update(GOOGLE_ACCESS_TOKEN="fake",TELEGRAM_BOT_TOKEN="fake",TELEGRAM_CHAT_ID="123",
                           BRAVE_API_KEY="fake",GITHUB_TOKEN="fake")
         from relay.tools import Tools
         tools = Tools(self.c,self.db)
