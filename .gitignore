@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+config.toml
+data/
+workspace/
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite*
+.DS_Store
+.vscode/
+.idea/
