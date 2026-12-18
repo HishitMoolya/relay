@@ -38,7 +38,7 @@ def smoke():
                 page.get_by_text("Approve once").click()
                 page.wait_for_selector(".result")
                 page.locator("nav button").nth(1).click()
-                page.locator("[type=checkbox]").check()
+                page.get_by_role("checkbox",name="Toggle task").check()
                 page.locator(".done").wait_for()
                 page.click("#new")
                 page.locator("canvas").wait_for()

@@ -23,6 +23,7 @@ const compose=$('#compose'), input=$('textarea'), view=$('#view'), dialog=$('dia
 let chat='',page='Chat',data,last='',serial=0,timer,writing=false
 // A chat's routing choice is fixed when its first message is stored.
 let selected = null
+dialog.addEventListener("close",()=>{if(!dialog.open)$("#popup").replaceChildren()})
 function routeLabel(d){
  const r = chat ? d.route : selected
  return r ? 'FreeLLMAPI · '+r.id+(r.tools?'':' · Chat only') : d.model+' · '+(d.local?'Local':'Remote')
