@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 384" width="1440" height="384" role="img" aria-labelledby="title">
+<title id="title">Relay — A personal AI assistant that runs locally</title>
+<defs>
+  <linearGradient id="background" x2="1" y2=".25">
+    <stop stop-color="#0b2427"/><stop offset="1" stop-color="#103b38"/>
+  </linearGradient>
+  <radialGradient id="shine">
+    <stop stop-color="#257c68" stop-opacity=".62"/><stop offset="1" stop-color="#125550" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="ink" x2="0.85" y2="0.2">
+    <stop stop-color="#2aa89a"/><stop offset=".32" stop-color="#99ffda"/><stop offset=".67" stop-color="#cbfcd6"/><stop offset="1" stop-color="#4fe0c2"/>
+  </linearGradient>
+  <clipPath id="frame"><rect width="1440" height="384" rx="26"/></clipPath>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b8ffed" opacity=".22"/></pattern>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".72" stop-color="white"/></linearGradient>
+  <mask id="texture"><rect width="1440" height="384" fill="url(#fade)"/></mask>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="1440" height="384" fill="url(#background)"/>
+  <ellipse cx="1120" cy="182" rx="523" ry="345" fill="url(#shine)"/>
+  <rect width="1440" height="384" mask="url(#texture)" fill="url(#dots)"/>
+  <g transform="translate(142 153)" fill="#a3eacd">
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(0)"/>
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(36)"/>
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(72)"/>
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(108)"/>
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(144)"/>
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(180)"/>
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(216)"/>
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(252)"/>
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(288)"/>
+    <ellipse rx="9.3" ry="26.9" cy="-28.8" transform="rotate(324)"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <text x="221" y="193" font-size="116" font-weight="bold" letter-spacing="-5" fill="#fafdf9">Relay</text>
+    <text x="86" y="276" font-size="39" fill="#cde8df" letter-spacing="-.8">A personal AI assistant that runs locally.</text>
+  </g>
+  <g transform="translate(1115 191) rotate(-15)" fill="none" stroke="url(#ink)" stroke-width="1.45">
+    <circle r="1" transform="matrix(89.000 0.000 0.000 77.000 179.000 19.860)" vector-effect="non-scaling-stroke" opacity="0.86"/>
+    <circle r="1" transform="matrix(88.655 1.606 -6.960 76.874 178.855 28.800)" vector-effect="non-scaling-stroke" opacity="0.86"/>
+    <circle r="1" transform="matrix(87.640 3.180 -13.744 76.501 178.420 37.365)" vector-effect="non-scaling-stroke" opacity="0.86"/>
+    <circle r="1" transform="matrix(86.015 4.694 -20.184 75.898 177.695 45.473)" vector-effect="non-scaling-stroke" opacity="0.86"/>
+    <circle r="1" transform="matrix(83.870 6.126 -26.134 75.091 176.682 53.050)" vector-effect="non-scaling-stroke" opacity="0.86"/>
+    <circle r="1" transform="matrix(81.324 7.462 -31.472 74.112 175.383 60.031)" vector-effect="non-scaling-stroke" opacity="0.85"/>
+    <circle r="1" transform="matrix(78.510 8.697 -36.104 73.000 173.799 66.357)" vector-effect="non-scaling-stroke" opacity="0.85"/>
+    <circle r="1" transform="matrix(75.566 9.837 -39.970 71.797 171.933 71.979)" vector-effect="non-scaling-stroke" opacity="0.85"/>
+    <circle r="1" transform="matrix(72.626 10.897 -43.036 70.543 169.788 76.858)" vector-effect="non-scaling-stroke" opacity="0.84"/>
+    <circle r="1" transform="matrix(69.810 11.899 -45.294 69.280 167.368 80.964)" vector-effect="non-scaling-stroke" opacity="0.84"/>
+    <circle r="1" transform="matrix(67.216 12.871 -46.755 68.047 164.676 84.281)" vector-effect="non-scaling-stroke" opacity="0.83"/>
+    <circle r="1" transform="matrix(64.918 13.845 -47.444 66.882 161.718 86.801)" vector-effect="non-scaling-stroke" opacity="0.83"/>
+    <circle r="1" transform="matrix(62.961 14.851 -47.394 65.820 158.497 88.527)" vector-effect="non-scaling-stroke" opacity="0.82"/>
+    <circle r="1" transform="matrix(61.359 15.922 -46.646 64.896 155.019 89.474)" vector-effect="non-scaling-stroke" opacity="0.82"/>
+    <circle r="1" transform="matrix(60.098 17.080 -45.239 64.143 151.289 89.667)" vector-effect="non-scaling-stroke" opacity="0.81"/>
+    <circle r="1" transform="matrix(59.136 18.346 -43.218 63.593 147.314 89.142)" vector-effect="non-scaling-stroke" opacity="0.80"/>
+    <circle r="1" transform="matrix(58.409 19.727 -40.629 63.278 143.100 87.942)" vector-effect="non-scaling-stroke" opacity="0.80"/>
+    <circle r="1" transform="matrix(57.833 21.222 -37.523 63.231 138.654 86.122)" vector-effect="non-scaling-stroke" opacity="0.79"/>
+    <circle r="1" transform="matrix(57.311 22.819 -33.961 63.478 133.983 83.742)" vector-effect="non-scaling-stroke" opacity="0.78"/>
+    <circle r="1" transform="matrix(56.739 24.494 -30.011 64.044 129.095 80.872)" vector-effect="non-scaling-stroke" opacity="0.77"/>
+    <circle r="1" transform="matrix(56.013 26.210 -25.759 64.947 123.998 77.586)" vector-effect="non-scaling-stroke" opacity="0.76"/>
+    <circle r="1" transform="matrix(55.040 27.922 -21.300 66.194 118.699 73.963)" vector-effect="non-scaling-stroke" opacity="0.75"/>
+    <circle r="1" transform="matrix(53.739 29.581 -16.745 67.782 113.208 70.086)" vector-effect="non-scaling-stroke" opacity="0.74"/>
+    <circle r="1" transform="matrix(52.052 31.132 -12.215 69.694 107.533 66.040)" vector-effect="non-scaling-stroke" opacity="0.73"/>
+    <circle r="1" transform="matrix(49.947 32.522 -7.833 71.900 101.684 61.912)" vector-effect="non-scaling-stroke" opacity="0.72"/>
+    <circle r="1" transform="matrix(47.422 33.704 -3.723 74.354 95.669 57.788)" vector-effect="non-scaling-stroke" opacity="0.71"/>
+    <circle r="1" transform="matrix(44.500 34.641 0.000 77.000 89.500 53.752)" vector-effect="non-scaling-stroke" opacity="0.70"/>
+    <circle r="1" transform="matrix(41.233 35.310 3.237 79.772 83.185 49.886)" vector-effect="non-scaling-stroke" opacity="0.69"/>
+    <circle r="1" transform="matrix(37.693 35.702 5.911 82.599 76.736 46.268)" vector-effect="non-scaling-stroke" opacity="0.68"/>
+    <circle r="1" transform="matrix(33.962 35.826 7.970 85.407 70.162 42.971)" vector-effect="non-scaling-stroke" opacity="0.67"/>
+    <circle r="1" transform="matrix(30.131 35.707 9.389 88.127 63.474 40.061)" vector-effect="non-scaling-stroke" opacity="0.65"/>
+    <circle r="1" transform="matrix(26.284 35.384 10.172 90.693 56.684 37.597)" vector-effect="non-scaling-stroke" opacity="0.64"/>
+    <circle r="1" transform="matrix(22.497 34.907 10.345 93.052 49.801 35.629)" vector-effect="non-scaling-stroke" opacity="0.63"/>
+    <circle r="1" transform="matrix(18.828 34.331 9.959 95.159 42.838 34.200)" vector-effect="non-scaling-stroke" opacity="0.62"/>
+    <circle r="1" transform="matrix(15.315 33.717 9.075 96.979 35.805 33.341)" vector-effect="non-scaling-stroke" opacity="0.60"/>
+    <circle r="1" transform="matrix(11.977 33.121 7.771 98.490 28.714 33.076)" vector-effect="non-scaling-stroke" opacity="0.59"/>
+    <circle r="1" transform="matrix(8.807 32.598 6.126 99.675 21.576 33.416)" vector-effect="non-scaling-stroke" opacity="0.58"/>
+    <circle r="1" transform="matrix(5.782 32.190 4.226 100.525 14.404 34.362)" vector-effect="non-scaling-stroke" opacity="0.57"/>
+    <circle r="1" transform="matrix(2.863 31.932 2.155 101.037 7.208 35.906)" vector-effect="non-scaling-stroke" opacity="0.55"/>
+    <circle r="1" transform="matrix(0.000 31.843 0.000 101.207 0.000 38.026)" vector-effect="non-scaling-stroke" opacity="0.54"/>
+    <circle r="1" transform="matrix(-2.863 31.932 -2.155 101.037 -7.208 40.693)" vector-effect="non-scaling-stroke" opacity="0.53"/>
+    <circle r="1" transform="matrix(-5.782 32.190 -4.226 100.525 -14.404 43.868)" vector-effect="non-scaling-stroke" opacity="0.51"/>
+    <circle r="1" transform="matrix(-8.807 32.598 -6.126 99.675 -21.576 47.501)" vector-effect="non-scaling-stroke" opacity="0.50"/>
+    <circle r="1" transform="matrix(-11.977 33.121 -7.771 98.490 -28.714 51.535)" vector-effect="non-scaling-stroke" opacity="0.49"/>
+    <circle r="1" transform="matrix(-15.315 33.717 -9.075 96.979 -35.805 55.905)" vector-effect="non-scaling-stroke" opacity="0.48"/>
+    <circle r="1" transform="matrix(-18.828 34.331 -9.959 95.159 -42.838 60.539)" vector-effect="non-scaling-stroke" opacity="0.46"/>
+    <circle r="1" transform="matrix(-22.497 34.907 -10.345 93.052 -49.801 65.360)" vector-effect="non-scaling-stroke" opacity="0.45"/>
+    <circle r="1" transform="matrix(-26.284 35.384 -10.172 90.693 -56.684 70.286)" vector-effect="non-scaling-stroke" opacity="0.44"/>
+    <circle r="1" transform="matrix(-30.131 35.707 -9.389 88.127 -63.474 75.232)" vector-effect="non-scaling-stroke" opacity="0.43"/>
+    <circle r="1" transform="matrix(-33.962 35.826 -7.970 85.407 -70.162 80.111)" vector-effect="non-scaling-stroke" opacity="0.41"/>
+    <circle r="1" transform="matrix(-37.693 35.702 -5.911 82.599 -76.736 84.835)" vector-effect="non-scaling-stroke" opacity="0.40"/>
+    <circle r="1" transform="matrix(-41.233 35.310 -3.237 79.772 -83.185 89.317)" vector-effect="non-scaling-stroke" opacity="0.39"/>
+    <circle r="1" transform="matrix(-44.500 34.641 0.000 77.000 -89.500 93.472)" vector-effect="non-scaling-stroke" opacity="0.38"/>
+    <circle r="1" transform="matrix(-47.422 33.704 3.723 74.354 -95.669 97.219)" vector-effect="non-scaling-stroke" opacity="0.37"/>
+    <circle r="1" transform="matrix(-49.947 32.522 7.833 71.900 -101.684 100.478)" vector-effect="non-scaling-stroke" opacity="0.36"/>
+    <circle r="1" transform="matrix(-52.052 31.132 12.215 69.694 -107.533 103.180)" vector-effect="non-scaling-stroke" opacity="0.35"/>
+    <circle r="1" transform="matrix(-53.739 29.581 16.745 67.782 -113.208 105.257)" vector-effect="non-scaling-stroke" opacity="0.34"/>
+    <circle r="1" transform="matrix(-55.040 27.922 21.300 66.194 -118.699 106.652)" vector-effect="non-scaling-stroke" opacity="0.33"/>
+    <circle r="1" transform="matrix(-56.013 26.210 25.759 64.947 -123.998 107.317)" vector-effect="non-scaling-stroke" opacity="0.32"/>
+    <circle r="1" transform="matrix(-56.739 24.494 30.011 64.044 -129.095 107.212)" vector-effect="non-scaling-stroke" opacity="0.31"/>
+    <circle r="1" transform="matrix(-57.311 22.819 33.961 63.478 -133.983 106.306)" vector-effect="non-scaling-stroke" opacity="0.30"/>
+    <circle r="1" transform="matrix(-57.833 21.222 37.523 63.231 -138.654 104.581)" vector-effect="non-scaling-stroke" opacity="0.29"/>
+    <circle r="1" transform="matrix(-58.409 19.727 40.629 63.278 -143.100 102.027)" vector-effect="non-scaling-stroke" opacity="0.28"/>
+    <circle r="1" transform="matrix(-59.136 18.346 43.218 63.593 -147.314 98.648)" vector-effect="non-scaling-stroke" opacity="0.28"/>
+    <circle r="1" transform="matrix(-60.098 17.080 45.239 64.143 -151.289 94.455)" vector-effect="non-scaling-stroke" opacity="0.27"/>
+    <circle r="1" transform="matrix(-61.359 15.922 46.646 64.896 -155.019 89.474)" vector-effect="non-scaling-stroke" opacity="0.26"/>
+    <circle r="1" transform="matrix(-62.961 14.851 47.394 65.820 -158.497 83.739)" vector-effect="non-scaling-stroke" opacity="0.26"/>
+    <circle r="1" transform="matrix(-64.918 13.845 47.444 66.882 -161.718 77.295)" vector-effect="non-scaling-stroke" opacity="0.25"/>
+    <circle r="1" transform="matrix(-67.216 12.871 46.755 68.047 -164.676 70.196)" vector-effect="non-scaling-stroke" opacity="0.25"/>
+    <circle r="1" transform="matrix(-69.810 11.899 45.294 69.280 -167.368 62.505)" vector-effect="non-scaling-stroke" opacity="0.24"/>
+    <circle r="1" transform="matrix(-72.626 10.897 43.036 70.543 -169.788 54.294)" vector-effect="non-scaling-stroke" opacity="0.24"/>
+    <circle r="1" transform="matrix(-75.566 9.837 39.970 71.797 -171.933 45.639)" vector-effect="non-scaling-stroke" opacity="0.23"/>
+    <circle r="1" transform="matrix(-78.510 8.697 36.104 73.000 -173.799 36.626)" vector-effect="non-scaling-stroke" opacity="0.23"/>
+    <circle r="1" transform="matrix(-81.324 7.462 31.472 74.112 -175.383 27.342)" vector-effect="non-scaling-stroke" opacity="0.23"/>
+    <circle r="1" transform="matrix(-83.870 6.126 26.134 75.091 -176.682 17.879)" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    <circle r="1" transform="matrix(-86.015 4.694 20.184 75.898 -177.695 8.333)" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    <circle r="1" transform="matrix(-87.640 3.180 13.744 76.501 -178.420 -1.202)" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    <circle r="1" transform="matrix(-88.655 1.606 6.960 76.874 -178.855 -10.631)" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    <circle r="1" transform="matrix(-89.000 0.000 0.000 77.000 -179.000 -19.860)" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    <circle r="1" transform="matrix(-88.655 -1.606 -6.960 76.874 -178.855 -28.800)" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    <circle r="1" transform="matrix(-87.640 -3.180 -13.744 76.501 -178.420 -37.365)" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    <circle r="1" transform="matrix(-86.015 -4.694 -20.184 75.898 -177.695 -45.473)" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    <circle r="1" transform="matrix(-83.870 -6.126 -26.134 75.091 -176.682 -53.050)" vector-effect="non-scaling-stroke" opacity="0.22"/>
+    <circle r="1" transform="matrix(-81.324 -7.462 -31.472 74.112 -175.383 -60.031)" vector-effect="non-scaling-stroke" opacity="0.23"/>
+    <circle r="1" transform="matrix(-78.510 -8.697 -36.104 73.000 -173.799 -66.357)" vector-effect="non-scaling-stroke" opacity="0.23"/>
+    <circle r="1" transform="matrix(-75.566 -9.837 -39.970 71.797 -171.933 -71.979)" vector-effect="non-scaling-stroke" opacity="0.23"/>
+    <circle r="1" transform="matrix(-72.626 -10.897 -43.036 70.543 -169.788 -76.858)" vector-effect="non-scaling-stroke" opacity="0.24"/>
+    <circle r="1" transform="matrix(-69.810 -11.899 -45.294 69.280 -167.368 -80.964)" vector-effect="non-scaling-stroke" opacity="0.24"/>
+    <circle r="1" transform="matrix(-67.216 -12.871 -46.755 68.047 -164.676 -84.281)" vector-effect="non-scaling-stroke" opacity="0.25"/>
+    <circle r="1" transform="matrix(-64.918 -13.845 -47.444 66.882 -161.718 -86.801)" vector-effect="non-scaling-stroke" opacity="0.25"/>
+    <circle r="1" transform="matrix(-62.961 -14.851 -47.394 65.820 -158.497 -88.527)" vector-effect="non-scaling-stroke" opacity="0.26"/>
+    <circle r="1" transform="matrix(-61.359 -15.922 -46.646 64.896 -155.019 -89.474)" vector-effect="non-scaling-stroke" opacity="0.26"/>
+    <circle r="1" transform="matrix(-60.098 -17.080 -45.239 64.143 -151.289 -89.667)" vector-effect="non-scaling-stroke" opacity="0.27"/>
+    <circle r="1" transform="matrix(-59.136 -18.346 -43.218 63.593 -147.314 -89.142)" vector-effect="non-scaling-stroke" opacity="0.28"/>
+    <circle r="1" transform="matrix(-58.409 -19.727 -40.629 63.278 -143.100 -87.942)" vector-effect="non-scaling-stroke" opacity="0.28"/>
+    <circle r="1" transform="matrix(-57.833 -21.222 -37.523 63.231 -138.654 -86.122)" vector-effect="non-scaling-stroke" opacity="0.29"/>
+    <circle r="1" transform="matrix(-57.311 -22.819 -33.961 63.478 -133.983 -83.742)" vector-effect="non-scaling-stroke" opacity="0.30"/>
+    <circle r="1" transform="matrix(-56.739 -24.494 -30.011 64.044 -129.095 -80.872)" vector-effect="non-scaling-stroke" opacity="0.31"/>
+    <circle r="1" transform="matrix(-56.013 -26.210 -25.759 64.947 -123.998 -77.586)" vector-effect="non-scaling-stroke" opacity="0.32"/>
+    <circle r="1" transform="matrix(-55.040 -27.922 -21.300 66.194 -118.699 -73.963)" vector-effect="non-scaling-stroke" opacity="0.33"/>
+    <circle r="1" transform="matrix(-53.739 -29.581 -16.745 67.782 -113.208 -70.086)" vector-effect="non-scaling-stroke" opacity="0.34"/>
+    <circle r="1" transform="matrix(-52.052 -31.132 -12.215 69.694 -107.533 -66.040)" vector-effect="non-scaling-stroke" opacity="0.35"/>
+    <circle r="1" transform="matrix(-49.947 -32.522 -7.833 71.900 -101.684 -61.912)" vector-effect="non-scaling-stroke" opacity="0.36"/>
+    <circle r="1" transform="matrix(-47.422 -33.704 -3.723 74.354 -95.669 -57.788)" vector-effect="non-scaling-stroke" opacity="0.37"/>
+    <circle r="1" transform="matrix(-44.500 -34.641 0.000 77.000 -89.500 -53.752)" vector-effect="non-scaling-stroke" opacity="0.38"/>
+    <circle r="1" transform="matrix(-41.233 -35.310 3.237 79.772 -83.185 -49.886)" vector-effect="non-scaling-stroke" opacity="0.39"/>
+    <circle r="1" transform="matrix(-37.693 -35.702 5.911 82.599 -76.736 -46.268)" vector-effect="non-scaling-stroke" opacity="0.40"/>
+    <circle r="1" transform="matrix(-33.962 -35.826 7.970 85.407 -70.162 -42.971)" vector-effect="non-scaling-stroke" opacity="0.41"/>
+    <circle r="1" transform="matrix(-30.131 -35.707 9.389 88.127 -63.474 -40.061)" vector-effect="non-scaling-stroke" opacity="0.43"/>
+    <circle r="1" transform="matrix(-26.284 -35.384 10.172 90.693 -56.684 -37.597)" vector-effect="non-scaling-stroke" opacity="0.44"/>
+    <circle r="1" transform="matrix(-22.497 -34.907 10.345 93.052 -49.801 -35.629)" vector-effect="non-scaling-stroke" opacity="0.45"/>
+    <circle r="1" transform="matrix(-18.828 -34.331 9.959 95.159 -42.838 -34.200)" vector-effect="non-scaling-stroke" opacity="0.46"/>
+    <circle r="1" transform="matrix(-15.315 -33.717 9.075 96.979 -35.805 -33.341)" vector-effect="non-scaling-stroke" opacity="0.48"/>
+    <circle r="1" transform="matrix(-11.977 -33.121 7.771 98.490 -28.714 -33.076)" vector-effect="non-scaling-stroke" opacity="0.49"/>
+    <circle r="1" transform="matrix(-8.807 -32.598 6.126 99.675 -21.576 -33.416)" vector-effect="non-scaling-stroke" opacity="0.50"/>
+    <circle r="1" transform="matrix(-5.782 -32.190 4.226 100.525 -14.404 -34.362)" vector-effect="non-scaling-stroke" opacity="0.51"/>
+    <circle r="1" transform="matrix(-2.863 -31.932 2.155 101.037 -7.208 -35.906)" vector-effect="non-scaling-stroke" opacity="0.53"/>
+    <circle r="1" transform="matrix(-0.000 -31.843 0.000 101.207 -0.000 -38.026)" vector-effect="non-scaling-stroke" opacity="0.54"/>
+    <circle r="1" transform="matrix(2.863 -31.932 -2.155 101.037 7.208 -40.693)" vector-effect="non-scaling-stroke" opacity="0.55"/>
+    <circle r="1" transform="matrix(5.782 -32.190 -4.226 100.525 14.404 -43.868)" vector-effect="non-scaling-stroke" opacity="0.57"/>
+    <circle r="1" transform="matrix(8.807 -32.598 -6.126 99.675 21.576 -47.501)" vector-effect="non-scaling-stroke" opacity="0.58"/>
+    <circle r="1" transform="matrix(11.977 -33.121 -7.771 98.490 28.714 -51.535)" vector-effect="non-scaling-stroke" opacity="0.59"/>
+    <circle r="1" transform="matrix(15.315 -33.717 -9.075 96.979 35.805 -55.905)" vector-effect="non-scaling-stroke" opacity="0.60"/>
+    <circle r="1" transform="matrix(18.828 -34.331 -9.959 95.159 42.838 -60.539)" vector-effect="non-scaling-stroke" opacity="0.62"/>
+    <circle r="1" transform="matrix(22.497 -34.907 -10.345 93.052 49.801 -65.360)" vector-effect="non-scaling-stroke" opacity="0.63"/>
+    <circle r="1" transform="matrix(26.284 -35.384 -10.172 90.693 56.684 -70.286)" vector-effect="non-scaling-stroke" opacity="0.64"/>
+    <circle r="1" transform="matrix(30.131 -35.707 -9.389 88.127 63.474 -75.232)" vector-effect="non-scaling-stroke" opacity="0.65"/>
+    <circle r="1" transform="matrix(33.962 -35.826 -7.970 85.407 70.162 -80.111)" vector-effect="non-scaling-stroke" opacity="0.67"/>
+    <circle r="1" transform="matrix(37.693 -35.702 -5.911 82.599 76.736 -84.835)" vector-effect="non-scaling-stroke" opacity="0.68"/>
+    <circle r="1" transform="matrix(41.233 -35.310 -3.237 79.772 83.185 -89.317)" vector-effect="non-scaling-stroke" opacity="0.69"/>
+    <circle r="1" transform="matrix(44.500 -34.641 -0.000 77.000 89.500 -93.472)" vector-effect="non-scaling-stroke" opacity="0.70"/>
+    <circle r="1" transform="matrix(47.422 -33.704 3.723 74.354 95.669 -97.219)" vector-effect="non-scaling-stroke" opacity="0.71"/>
+    <circle r="1" transform="matrix(49.947 -32.522 7.833 71.900 101.684 -100.478)" vector-effect="non-scaling-stroke" opacity="0.72"/>
+    <circle r="1" transform="matrix(52.052 -31.132 12.215 69.694 107.533 -103.180)" vector-effect="non-scaling-stroke" opacity="0.73"/>
+    <circle r="1" transform="matrix(53.739 -29.581 16.745 67.782 113.208 -105.257)" vector-effect="non-scaling-stroke" opacity="0.74"/>
+    <circle r="1" transform="matrix(55.040 -27.922 21.300 66.194 118.699 -106.652)" vector-effect="non-scaling-stroke" opacity="0.75"/>
+    <circle r="1" transform="matrix(56.013 -26.210 25.759 64.947 123.998 -107.317)" vector-effect="non-scaling-stroke" opacity="0.76"/>
+    <circle r="1" transform="matrix(56.739 -24.494 30.011 64.044 129.095 -107.212)" vector-effect="non-scaling-stroke" opacity="0.77"/>
+    <circle r="1" transform="matrix(57.311 -22.819 33.961 63.478 133.983 -106.306)" vector-effect="non-scaling-stroke" opacity="0.78"/>
+    <circle r="1" transform="matrix(57.833 -21.222 37.523 63.231 138.654 -104.581)" vector-effect="non-scaling-stroke" opacity="0.79"/>
+    <circle r="1" transform="matrix(58.409 -19.727 40.629 63.278 143.100 -102.027)" vector-effect="non-scaling-stroke" opacity="0.80"/>
+    <circle r="1" transform="matrix(59.136 -18.346 43.218 63.593 147.314 -98.648)" vector-effect="non-scaling-stroke" opacity="0.80"/>
+    <circle r="1" transform="matrix(60.098 -17.080 45.239 64.143 151.289 -94.455)" vector-effect="non-scaling-stroke" opacity="0.81"/>
+    <circle r="1" transform="matrix(61.359 -15.922 46.646 64.896 155.019 -89.474)" vector-effect="non-scaling-stroke" opacity="0.82"/>
+    <circle r="1" transform="matrix(62.961 -14.851 47.394 65.820 158.497 -83.739)" vector-effect="non-scaling-stroke" opacity="0.82"/>
+    <circle r="1" transform="matrix(64.918 -13.845 47.444 66.882 161.718 -77.295)" vector-effect="non-scaling-stroke" opacity="0.83"/>
+    <circle r="1" transform="matrix(67.216 -12.871 46.755 68.047 164.676 -70.196)" vector-effect="non-scaling-stroke" opacity="0.83"/>
+    <circle r="1" transform="matrix(69.810 -11.899 45.294 69.280 167.368 -62.505)" vector-effect="non-scaling-stroke" opacity="0.84"/>
+    <circle r="1" transform="matrix(72.626 -10.897 43.036 70.543 169.788 -54.294)" vector-effect="non-scaling-stroke" opacity="0.84"/>
+    <circle r="1" transform="matrix(75.566 -9.837 39.970 71.797 171.933 -45.639)" vector-effect="non-scaling-stroke" opacity="0.85"/>
+    <circle r="1" transform="matrix(78.510 -8.697 36.104 73.000 173.799 -36.626)" vector-effect="non-scaling-stroke" opacity="0.85"/>
+    <circle r="1" transform="matrix(81.324 -7.462 31.472 74.112 175.383 -27.342)" vector-effect="non-scaling-stroke" opacity="0.85"/>
+    <circle r="1" transform="matrix(83.870 -6.126 26.134 75.091 176.682 -17.879)" vector-effect="non-scaling-stroke" opacity="0.86"/>
+    <circle r="1" transform="matrix(86.015 -4.694 20.184 75.898 177.695 -8.333)" vector-effect="non-scaling-stroke" opacity="0.86"/>
+    <circle r="1" transform="matrix(87.640 -3.180 13.744 76.501 178.420 1.202)" vector-effect="non-scaling-stroke" opacity="0.86"/>
+    <circle r="1" transform="matrix(88.655 -1.606 6.960 76.874 178.855 10.631)" vector-effect="non-scaling-stroke" opacity="0.86"/>
+  </g>
+</g>
+</svg>
