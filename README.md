@@ -10,9 +10,53 @@
   <a href="docs/architecture.md">Architecture</a>
 </p>
 
-**Relay** is a multipurpose AI assistant for personal productivity, research and software development. Turn meeting notes into tasks, prepare a weekly review or draft a GitHub issue from a local log. Review each proposed change in your browser before Relay carries it out.
+**Relay** runs on your computer. Keep a task list, review notes, schedule prompts and connect services from one dashboard. Before a tool changes data, Relay shows what it will do and asks for approval.
 
-Use **Ollama** for local inference, choose a provider through **FreeLLMAPI**, or run built-in commands without a model. The Python server uses the standard library and stores your history in SQLite.
+![Relay dashboard with direct commands available while the local model is offline](docs/assets/dashboard.png)
+
+## Quick start
+
+Install [Python 3.11 or newer](https://www.python.org/downloads/) with SQLite 3.35 or newer. The server uses only the Python standard library. You can try the dashboard without an AI model, API key or Relay account.
+
+```sh
+git clone https://github.com/HishitMoolya/relay.git
+cd relay
+```
+
+| Platform | Start Relay |
+| --- | --- |
+| Windows | Double-click `Start-Relay.bat` or run `py -3 run.py` |
+| macOS or Linux | Run `python3 run.py` |
+
+Open [127.0.0.1:8765](http://127.0.0.1:8765) on the same computer. Keep the terminal open. Press **Ctrl+C** to stop the server.
+
+### Try a task without AI
+
+1. Send `/task Prepare a project demo`. Check the proposed task and select **Approve once**.
+2. Send `/tasks` to see the saved task and its ID.
+3. Mark it complete in **Tasks**. Return to Chat and send `/tasks` again to see the updated list.
+
+Press **Ctrl+K** or **⌘K** to search available tools. Selecting a tool fills in a draft. Review it before sending. Unsent chat drafts stay in memory while you switch views and disappear on reload.
+
+### Enable local AI
+
+Start [Ollama](https://ollama.com/download) and download the default model in another terminal.
+
+```sh
+ollama pull qwen3:4b
+```
+
+In **Settings & setup**, select **Check again**. Relay checks the local model list on startup and on request. This check sends no messages and skips remote endpoints. To confirm generation, start a new chat and ask Relay to draft a two-sentence project update. To test tool use, ask it to list your open tasks and compare the result with **Tasks**.
+
+### Choose how to run it
+
+| Mode | Best for | Data handling |
+| --- | --- | --- |
+| **Local · Ollama** | Private drafting, analysis and tool use | The default model runs on your computer. External tools still contact their services when approved. |
+| **Multi-provider · FreeLLMAPI** | Choosing a model or prioritizing speed, quality or reliability | Select a route for a new chat. The gateway can forward context to connected providers. |
+| **Direct commands** | Predictable operations such as listing tasks or scheduling a review | Slash commands bypass the model. Approval rules still apply. |
+
+[Configure models and accounts](docs/setup.md) · [Connect a custom REST API](docs/setup.md#add-an-external-rest-api) · [Schedule a workflow](docs/tools.md#scheduling-and-memory)
 
 ## What can Relay do?
 
@@ -30,44 +74,6 @@ Use **Ollama** for local inference, choose a provider through **FreeLLMAPI**, or
 These examples use a model that supports tool calls. Relay asks for approval before opening a file, changing data, running a configured program or calling an external tool. You can inspect the exact arguments or decline to stop the run.
 
 [Try a complete notes-to-tasks workflow](docs/tools.md#a-local-walkthrough)
-
-## Quick start
-
-Install [Python 3.11+](https://www.python.org/downloads/) with SQLite 3.35+ and [Ollama](https://ollama.com/download). Start Ollama, then run the following in a terminal.
-
-```sh
-git clone https://github.com/hishitm/relay.git
-cd relay
-ollama pull qwen3:4b
-```
-
-| Platform | Start Relay |
-| --- | --- |
-| Windows | Double-click `Start-Relay.bat` or run `py -3 run.py` |
-| macOS or Linux | Run `python3 run.py` |
-
-Open **[127.0.0.1:8765](http://127.0.0.1:8765)** on the same computer. Keep the terminal open. Press **Ctrl+C** to stop the server.
-
-### Try it without an AI model
-
-You can skip Ollama and the model download to test the dashboard. Send each command separately.
-
-```text
-/task Prepare a project demo
-/tasks
-```
-
-Click **Approve once** after the first message. The second command lists the saved task and its ID. Mark it complete in **Tasks**, then check **Activity** for the tool history.
-
-### Choose how to run it
-
-| Mode | Best for | Data handling |
-| --- | --- | --- |
-| **Local · Ollama** | Private drafting, analysis and tool use | The default model runs on your computer. External tools still contact their services when approved. |
-| **Multi-provider · FreeLLMAPI** | Choosing a model or prioritizing speed, quality or reliability | Select a route for a new chat. The gateway can forward context to connected providers. |
-| **Direct commands** | Predictable operations such as listing tasks or scheduling a review | Slash commands bypass the model. Approval rules still apply. |
-
-[Configure models and accounts](docs/setup.md) · [Connect a custom REST API](docs/setup.md#add-an-external-rest-api) · [Schedule a workflow](docs/tools.md#scheduling-and-memory)
 
 ## How it works
 
@@ -100,4 +106,4 @@ python -m unittest discover -v
 node --check web/app.js
 ```
 
-[GitHub Actions](https://github.com/hishitm/relay/actions/workflows/test.yml) runs the Python suite on Windows and Linux and a Chromium smoke test on Linux. Model responses and third-party services are simulated in tests. [Testing guide](docs/architecture.md#development)
+[GitHub Actions](https://github.com/HishitMoolya/relay/actions/workflows/test.yml) runs the Python suite on Windows and Linux and a Chromium smoke test on Linux. Model responses and third-party services are simulated in tests. [Testing guide](docs/architecture.md#development)

@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from .config import Config, ROOT
 from .agent import Agent
 from .gateway import MODES
+from .network import request, ServiceError
 
 
 def state(agent, chat):
@@ -25,10 +26,31 @@ def state(agent, chat):
                     host=urlsplit(agent.c.base).hostname)
 
 
+def local_model_status(config):
+    """Read the configured loopback catalog without sending chat content."""
+    if not config.local:
+        return {"status": "remote"}
+    try:
+        response = request(config.base + "/models", token=config.key, timeout=3)
+    except ServiceError as exc:
+        return {"status": "unreachable" if not exc.status else "unknown"}
+    except ValueError:
+        return {"status": "unknown"}
+    models = response.get("data") if isinstance(response, dict) else None
+    if not isinstance(models, list):
+        return {"status": "unknown"}
+    ids = {m["id"] for m in models if isinstance(m, dict) and isinstance(m.get("id"), str)}
+    if models and not ids:
+        return {"status": "unknown"}
+    return {"status": "listed" if config.model in ids else "missing"}
+
+
 def handle(a, route, body):
     chat = body.get("chat","")
     if route=="state":
         return state(a,chat)
+    if route=="local-model":
+        return local_model_status(a.c)
     if route=="models":
         return {"models":a.gateway.discover(body.get("refresh") is True)}
     if route=="chat":
