@@ -10,7 +10,15 @@
   <a href="docs/architecture.md">Architecture</a>
 </p>
 
-**Relay** runs on your computer. Keep a task list, review notes, schedule prompts and connect services from one dashboard. Before a tool changes data, Relay shows what it will do and asks for approval.
+[![Relay tests](https://github.com/HishitMoolya/relay/actions/workflows/test.yml/badge.svg)](https://github.com/HishitMoolya/relay/actions/workflows/test.yml)
+
+Relay is a local assistant for tasks, notes and scheduled prompts. Its Python server runs on your computer. Direct commands work without a model, and you can inspect a proposed change before approving it.
+
+| What to try | What to look for |
+| --- | --- |
+| [Add a task without AI](#try-a-task-without-ai) | The proposed task appears for review before it is saved. |
+| [Connect a model](#enable-local-ai) | The dashboard checks availability before you send a prompt. |
+| [Inspect permissions](docs/architecture.md#privacy-and-limits) | Check what stays on disk and what can reach a remote provider. |
 
 ![Relay dashboard with direct commands available while the local model is offline](docs/assets/dashboard.png)
 
@@ -32,7 +40,7 @@ Open [127.0.0.1:8765](http://127.0.0.1:8765) on the same computer. Keep the term
 
 ### Try a task without AI
 
-1. Send `/task Prepare a project demo`. Check the proposed task and select **Approve once**.
+1. Send `/task Prepare a project demo`. Expand the review details and check the arguments. Select **Approve once** and look for the task receipt.
 2. Send `/tasks` to see the saved task and its ID.
 3. Mark it complete in **Tasks**. Return to Chat and send `/tasks` again to see the updated list.
 
@@ -100,6 +108,8 @@ Relay is designed for one person on a trusted computer. The dashboard listens on
 File tools work inside `workspace/`. Programs must be configured individually and run with your operating system permissions. Relay has no general desktop control. Remote inference can share chat history, memories and tool results with providers. [Read the privacy and execution limits](docs/architecture.md#privacy-and-limits).
 
 ## Development
+
+[Browser walkthrough test](checks/browser.py) · [Gateway tests](tests/test_gateway.py) · [Local tool tests](tests/test_relay.py)
 
 ```sh
 python -m unittest discover -v
